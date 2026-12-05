@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--ink:#20243a;--muted:#777e91;--blue:#5956e9;--line:#e5e7f0;--paper:#fff;--bg:#f7f8fc;--green:#40a982}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;min-height:100vh;display:flex;flex-direction:column}.topbar{height:76px;padding:0 max(6vw,24px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eceef4;background:#ffffffb8}.brand{text-decoration:none;color:var(--ink);font:800 21px Manrope,sans-serif;letter-spacing:-1px}.brand>span:last-child{color:var(--blue)}.brand-mark{color:var(--blue);font-size:22px;margin-right:5px}nav{display:flex;gap:30px}nav a{font-size:13px;color:#646b7e;text-decoration:none}nav a:hover{color:var(--blue)}main{width:min(950px,90vw);margin:0 auto;flex:1}.intro{text-align:center;padding:68px 0 35px}.eyebrow{font-size:10px;font-weight:700;letter-spacing:1.6px;color:#747a90;display:flex;justify-content:center;align-items:center;gap:8px}.eyebrow span{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px #40a9821e}h1{font:800 clamp(35px,5vw,53px)/1.13 Manrope,sans-serif;letter-spacing:-2px;margin:20px 0 12px}h1 em{font-style:normal;color:var(--blue)}.intro p{color:var(--muted);font-size:14px;margin:0}.converter{background:var(--paper);padding:28px;border:1px solid #eceef3;border-radius:20px;box-shadow:0 18px 55px #252d4c0c;position:relative}.box-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px;position:relative}.currency-card{border:1px solid var(--line);border-radius:13px;padding:20px 20px 16px;min-width:0}.from-card{background:#fcfcff}.to-card{background:#f9f9ff;border-color:#e2e1ff}.card-label{font-size:10px;font-weight:700;letter-spacing:1.3px;color:#8a90a2;margin-bottom:14px}.search{width:100%;height:31px;border:0;border-bottom:1px solid #ebeef4;background:transparent;font:12px 'DM Sans';outline:none;color:var(--ink);margin-bottom:10px}.search:focus{border-color:var(--blue)}.select-wrap{display:flex;align-items:center;gap:9px}.currency-symbol{font:600 21px Manrope;color:var(--blue);min-width:25px}.select-wrap select{width:100%;min-width:0;border:0;background:transparent;font:700 16px Manrope;color:var(--ink);outline:none;padding:4px 0}.amount-input{width:100%;border:0;outline:none;background:transparent;font:700 clamp(27px,4vw,36px) Manrope;letter-spacing:-1px;margin:20px 0 6px;color:var(--ink)}.result-value{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:700 clamp(27px,4vw,36px) Manrope;letter-spacing:-1px;margin:20px 0 8px;min-height:48px}.card-foot{font-size:12px;color:var(--muted);min-height:17px}.swap-button{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);height:43px;width:43px;border:4px solid white;border-radius:50%;background:var(--blue);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 5px 15px #5956e94a;transition:transform .2s}.swap-button:hover{transform:translate(-50%,-50%) rotate(180deg)}.status{font-size:12px;color:var(--muted);min-height:22px;margin:19px 2px 0}.status.error{color:#ba4551}.rate-meta{border-top:1px solid #eff0f5;padding-top:14px;display:flex;justify-content:space-between;gap:10px;font-size:11px;color:#9298a8}.disclaimer{text-align:center;color:#9298a8;font-size:11px;line-height:1.7;margin:17px auto 38px;max-width:630px}footer{padding:18px max(6vw,24px);display:flex;justify-content:space-between;color:#9ca1ae;font-size:11px;border-top:1px solid #e9ebf2}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:620px){.topbar{height:65px}nav{gap:15px}main{width:min(540px,92vw)}.intro{padding:48px 0 27px}.converter{padding:16px;border-radius:16px}.box-grid{grid-template-columns:1fr;gap:13px}.currency-card{padding:16px}.swap-button{left:auto;right:20px;top:50%;transform:translateY(-50%);height:39px;width:39px;border-width:3px}.swap-button:hover{transform:translateY(-50%) rotate(180deg)}.amount-input,.result-value{margin:13px 0 4px}footer{font-size:10px}.rate-meta{font-size:10px}h1{letter-spacing:-1.4px}}
+
+/* CryptoPeg smart currency search */
+.smart-search {
+  width: min(720px, 94%);
+  margin: 0 auto 27px;
+  padding: 17px 20px 13px;
+  background: #fff;
+  border: 1px solid #e8e9f2;
+  border-radius: 18px;
+  box-shadow: 0 12px 35px rgba(40, 45, 90, 0.07);
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.smart-search:focus-within {
+  border-color: #aaa8f7;
+  box-shadow: 0 12px 38px rgba(89, 86, 233, 0.12);
+}
+
+.smart-search > label {
+  display: block;
+  margin: 0 0 11px 3px;
+  color: #555c73;
+  font: 700 12px Manrope, sans-serif;
+}
+
+.smart-search-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+}
+
+.smart-search-icon {
+  color: var(--blue);
+  font-size: 27px;
+  line-height: 1;
+}
+
+#currency-query {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 14px 'DM Sans', sans-serif;
+}
+
+#currency-query::placeholder {
+  color: #a0a5b5;
+}
+
+#voice-search {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #e9e9f2;
+  border-radius: 13px;
+  background: #f8f8ff;
+  font-size: 17px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+#voice-search:hover {
+  background: #eeeeff;
+  border-color: #c8c6ff;
+}
+
+#currency-query-submit {
+  flex-shrink: 0;
+  height: 42px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--blue);
+  color: white;
+  font: 700 13px Manrope, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 5px 13px #5956e92c;
+  transition: transform .2s, background .2s;
+}
+
+#currency-query-submit:hover {
+  background: #4845d4;
+  transform: translateY(-1px);
+}
+
+#smart-search-status {
+  min-height: 16px;
+  margin: 9px 2px 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+#smart-search-status.error {
+  color: #ba4551;
+}
+
+@media(max-width: 480px) {
+  .smart-search {
+    padding: 14px;
+    border-radius: 15px;
+  }
+
+  .smart-search-row {
+    gap: 8px;
+  }
+
+  #currency-query {
+    font-size: 12px;
+  }
+
+  #currency-query-submit {
+    padding: 0 13px;
+  }
+
+  #voice-search {
+    width: 38px;
+    height: 38px;
+  }
+}

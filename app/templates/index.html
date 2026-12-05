@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <title>CryptoPeg — Currency converter</title>
+  <link rel="stylesheet" href="/static/css/site.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="CryptoPeg home"><span class="brand-mark">◉</span> Crypto<span>Peg</span></a>
+    <nav><a href="#converter">Converter</a><a href="/docs" target="_blank" rel="noreferrer">API docs ↗</a></nav>
+  </header>
+  <main>
+    <section class="intro">
+      <div class="eyebrow"><span></span> REFERENCE CURRENCY CONVERTER</div>
+      <h1>Know what your money<br><em>is worth.</em></h1>
+      <p>Convert currencies with the latest available reference rates.</p>
+    </section>
+    <section class="smart-search" aria-label="Natural language currency search">
+      <label for="currency-query">What would you like to convert?</label>
+      <div class="smart-search-row">
+        <span class="smart-search-icon">⌕</span>
+        <input
+          id="currency-query"
+          type="text"
+          placeholder="e.g. 100 dollars to Indian rupees"
+          autocomplete="off"
+        >
+        <button id="voice-search" type="button" aria-label="Search by voice" title="Search by voice">🎙️</button>
+        <button id="currency-query-submit" type="button">Search</button>
+      </div>
+      <div id="smart-search-status" aria-live="polite"></div>
+    </section>
+
+    <section class="converter" id="converter" aria-label="Currency converter">
+      <div class="box-grid">
+        <article class="currency-card from-card">
+          <div class="card-label">YOU SEND</div>
+          <label class="sr-only" for="from-search">Search source currency</label>
+          <input id="from-search" class="search" placeholder="Search currencies" autocomplete="off">
+          <div class="select-wrap"><span class="currency-symbol" id="from-symbol">₹</span><select id="from-currency" aria-label="From currency"></select></div>
+          <label class="sr-only" for="amount">Amount</label>
+          <input id="amount" class="amount-input" type="number" min="0.000000000001" step="any" value="1000" inputmode="decimal">
+          <div class="card-foot" id="from-name">Indian Rupee</div>
+        </article>
+        <article class="currency-card to-card">
+          <div class="card-label">YOU RECEIVE</div>
+          <label class="sr-only" for="to-search">Search target currency</label>
+          <input id="to-search" class="search" placeholder="Search currencies" autocomplete="off">
+          <div class="select-wrap"><span class="currency-symbol" id="to-symbol">$</span><select id="to-currency" aria-label="To currency"></select></div>
+          <output id="result" class="result-value">—</output>
+          <div class="card-foot" id="to-name">US Dollar</div>
+        </article>
+        <button id="swap" class="swap-button" aria-label="Swap currencies" title="Swap currencies">⇄</button>
+      </div>
+      <div id="status" class="status" aria-live="polite">Loading supported currencies…</div>
+      <div class="rate-meta"><span id="rate-line">Rates update automatically</span><span id="updated"></span></div>
+    </section>
+    <p class="disclaimer">Reference values only. Rates may vary by provider and are not executable trading prices. e₹ is shown at a 1:1 value to INR.</p>
+  </main>
+  <footer><span>© CryptoPeg</span><span>Simple conversions. Clear rates.</span></footer>
+  <script src="/static/js/app.js" defer></script>
+</body>
+</html>
